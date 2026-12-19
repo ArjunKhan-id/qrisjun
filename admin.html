@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Photo Box</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6fb;color:#202334;font-family:Arial,sans-serif}
+    header{background:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center}
+    main{max-width:850px;margin:55px auto;padding:0 20px}
+    .panel{background:white;border-radius:16px;padding:28px;box-shadow:0 5px 20px #0000000a}
+    h1{font-size:24px}
+    p{color:#737b8c;line-height:1.6}
+    .notice{margin-top:20px;padding:15px;background:#fff7e6;border-radius:10px;color:#946200;font-size:14px}
+    a{color:#315efb;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>🔐 Photo Box Admin</strong>
+    <a href="index.html">Lihat website</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Foto Masuk</h1>
+      <p>Galeri pribadi untuk melihat foto yang dikirim pengunjung.</p>
+
+      <div class="notice">
+        Sistem galeri pribadi belum aktif. Hubungkan Firebase
+        Authentication dan Storage terlebih dahulu agar foto
+        hanya dapat diakses oleh akun admin.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

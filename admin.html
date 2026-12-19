@@ -1,50 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
   <title>Admin - Photo Box</title>
+
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#f4f6fb;color:#202334;font-family:Arial,sans-serif}
-    header{background:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center}
-    main{max-width:850px;margin:55px auto;padding:0 20px}
-    .panel{background:white;border-radius:16px;padding:28px;box-shadow:0 5px 20px #0000000a}
-    h1{font-size:24px}
-    p{color:#737b8c;line-height:1.6}
-    .notice{margin-top:20px;padding:15px;background:#fff7e6;border-radius:10px;color:#946200;font-size:14px}
-    a{color:#315efb;text-decoration:none}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      color: #202334;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: white;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    header strong {
+      font-size: 18px;
+    }
+
+    a {
+      color: #315efb;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 5px 20px #0000000a;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-top: 0;
+    }
+
+    p {
+      color: #737b8c;
+      line-height: 1.6;
+    }
+
+    .notice {
+      padding: 15px;
+      background: #fff7e6;
+      border-radius: 10px;
+      color: #946200;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status {
+      padding: 14px;
+      background: #f0f2f7;
+      border-radius: 10px;
+      color: #555;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .photo-card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card p {
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #999;
+      font-size: 13px;
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <strong>🔐 Photo Box Admin</strong>
     <a href="index.html">Lihat website</a>
   </header>
 
   <main>
+
     <section class="panel">
       <h1>Foto Masuk</h1>
-      <p>Galeri pribadi untuk melihat foto yang dikirim pengunjung.</p>
+
+      <p>
+        Halaman pengelolaan foto yang dikirim oleh pengunjung.
+        Foto di sini bersifat privat dan tidak ditampilkan
+        pada galeri publik.
+      </p>
 
       <div class="notice">
-        Sistem galeri pribadi belum aktif. Hubungkan Firebase
-        Authentication dan Storage terlebih dahulu agar foto
-        hanya dapat diakses oleh akun admin.
+        <strong>Autentikasi belum diaktifkan.</strong><br>
+        Hubungkan halaman ini dengan autentikasi Google
+        dan endpoint admin Apps Script sebelum menampilkan foto.
       </div>
+
+      <div class="status" id="status">
+        Status: Menunggu konfigurasi backend.
+      </div>
+
+      <div id="photos" class="photos"></div>
     </section>
+
   </main>
-  <script>
-  const firebaseConfig = {
-  apiKey: "AIzaSyAwtJYQPYCXGaHNhSxc0v_kv1GS8MNAGXI",
-  authDomain: "kuis-b4cb8.firebaseapp.com",
-  databaseURL: "https://kuis-b4cb8-default-rtdb.firebaseio.com",
-  projectId: "kuis-b4cb8",
-  storageBucket: "kuis-b4cb8.firebasestorage.app",
-  messagingSenderId: "842499241086",
-  appId: "1:842499241086:web:53f914ca316ad77119142f",
-  measurementId: "G-8Q2MGB2KXW"
-};
-  </script>
+
+  <footer>
+    Photo Box &copy; 2026
+  </footer>
+
 </body>
 </html>

@@ -54,42 +54,16 @@
   </main>
 
   <script>
-    const form = document.getElementById("form");
-    const photo = document.getElementById("photo");
-    const preview = document.getElementById("preview");
-    const status = document.getElementById("status");
-
-    photo.addEventListener("change", () => {
-      const file = photo.files[0];
-      preview.style.display = "none";
-
-      if (!file) return;
-
-      const allowed = ["image/jpeg", "image/png", "image/webp"];
-
-      if (!allowed.includes(file.type)) {
-        alert("Gunakan JPG, PNG, atau WEBP.");
-        photo.value = "";
-        return;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        alert("Ukuran maksimal 5 MB.");
-        photo.value = "";
-        return;
-      }
-
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
-    });
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      status.style.color = "#b45309";
-      status.textContent =
-        "Pengiriman belum aktif. Firebase belum dihubungkan, jadi foto belum terkirim.";
-    });
+const firebaseConfig = {
+  apiKey: "AIzaSyAwtJYQPYCXGaHNhSxc0v_kv1GS8MNAGXI",
+  authDomain: "kuis-b4cb8.firebaseapp.com",
+  databaseURL: "https://kuis-b4cb8-default-rtdb.firebaseio.com",
+  projectId: "kuis-b4cb8",
+  storageBucket: "kuis-b4cb8.firebasestorage.app",
+  messagingSenderId: "842499241086",
+  appId: "1:842499241086:web:53f914ca316ad77119142f",
+  measurementId: "G-8Q2MGB2KXW"
+};
   </script>
 </body>
 </html>

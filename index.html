@@ -5,86 +5,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo Box</title>
+
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f7fa;color:#202334;font-family:Arial,sans-serif}
-    header{padding:28px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
-    header h1{font-size:22px;margin:0}
-    header a{background:#242c45;color:white;padding:11px 16px;border-radius:9px;text-decoration:none;font-size:14px}
-    main{max-width:1100px;margin:45px auto;padding:0 20px}
-    .intro{text-align:center;margin-bottom:35px}
-    .intro h2{font-size:32px;margin-bottom:10px}
-    .intro p{color:#777;line-height:1.6}
-    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-    .photo{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0000000c}
-    .photo img{width:100%;height:230px;object-fit:cover;display:block}
-    .caption{padding:14px}
-    .caption h3{margin:0 0 6px;font-size:16px}
-    .caption p{margin:0;color:#777;font-size:13px}
-    footer{text-align:center;padding:30px;color:#888;font-size:13px}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#fafafa;
+      color:#222;
+    }
+    header{
+      text-align:center;
+      padding:55px 20px 35px;
+    }
+    header h1{font-size:36px;margin-bottom:10px}
+    header p{color:#777}
+    .gallery{
+      max-width:1000px;
+      margin:20px auto;
+      padding:15px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:15px;
+    }
+    .gallery img{
+      width:100%;
+      aspect-ratio:1;
+      object-fit:cover;
+      border-radius:12px;
+      background:#eee;
+    }
+    footer{
+      text-align:center;
+      padding:35px;
+      color:#888;
+    }
+    a{color:inherit}
   </style>
 </head>
+
 <body>
   <header>
-    <h1>📷 Photo Box</h1>
-    <a href="kirim.html">Kirim foto ↗</a>
+    <h1>Photo Box</h1>
+    <p>A collection of selected moments.</p>
+    <p><a href="kirim.html">Kirim foto</a></p>
   </header>
 
-  <main>
-    <section class="intro">
-      <h2>My Photo Gallery</h2>
-      <p>Kumpulan foto yang ingin saya bagikan.</p>
-    </section>
-
-    <section class="gallery" id="gallery"></section>
+  <main class="gallery">
+    <!-- Tambahkan foto pilihanmu di sini -->
+    <img src="foto/foto1.jpg" alt="Foto 1">
+    <img src="foto/foto2.jpg" alt="Foto 2">
+    <img src="foto/foto3.jpg" alt="Foto 3">
   </main>
 
-  <footer>© 2026 Photo Box</footer>
-
-  <script>
-    // Ganti nama file dan deskripsi sesuai foto milikmu.
-    const photos = [
-      {
-        file: "foto/foto1.jpg",
-        title: "Foto pertama",
-        description: "Deskripsi foto pertama."
-      },
-      {
-        file: "foto/foto2.jpg",
-        title: "Foto kedua",
-        description: "Deskripsi foto kedua."
-      },
-      {
-        file: "foto/foto3.jpg",
-        title: "Foto ketiga",
-        description: "Deskripsi foto ketiga."
-      }
-    ];
-
-    const gallery = document.getElementById("gallery");
-
-    photos.forEach(photo => {
-      const card = document.createElement("article");
-      card.className = "photo";
-
-      const img = document.createElement("img");
-      img.src = photo.file;
-      img.alt = photo.title;
-      img.loading = "lazy";
-
-      const caption = document.createElement("div");
-      caption.className = "caption";
-
-      const title = document.createElement("h3");
-      title.textContent = photo.title;
-
-      const description = document.createElement("p");
-      description.textContent = photo.description;
-
-      caption.append(title, description);
-      card.append(img, caption);
-      gallery.append(card);
-    });
-  </script>
+  <footer>
+    © 2026 Photo Box
+  </footer>
 </body>
 </html>

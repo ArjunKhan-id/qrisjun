@@ -7,61 +7,97 @@
   <title>Photo Box</title>
 
   <style>
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Arial,sans-serif;
-      background:#fafafa;
-      color:#222;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      color: #222;
     }
-    header{
-      text-align:center;
-      padding:55px 20px 35px;
+
+    header {
+      text-align: center;
+      padding: 55px 20px 25px;
     }
-    header h1{font-size:36px;margin-bottom:10px}
-    header p{color:#777}
-    .gallery{
-      max-width:1000px;
-      margin:20px auto;
-      padding:15px;
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:15px;
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
     }
-    .gallery img{
-      width:100%;
-      aspect-ratio:1;
-      object-fit:cover;
-      border-radius:12px;
-      background:#eee;
+
+    header p { color: #777; }
+
+    .gallery {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
     }
-    footer{
-      text-align:center;
-      padding:35px;
-      color:#888;
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #eee;
     }
-    a{color:inherit}
+
+    .upload-section {
+      max-width: 700px;
+      margin: 35px auto;
+      padding: 15px;
+    }
+
+    .upload-section h2 {
+      text-align: center;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      min-height: 700px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      color: #888;
+    }
   </style>
 </head>
 
 <body>
+
   <header>
     <h1>Photo Box</h1>
     <p>A collection of selected moments.</p>
-    <p><a href="https://script.google.com/macros/s/AKfycbxPWT9rQ9zNAE0aIfLo1grsw2TcRJpoPb6TMLhlj2VF3STba32HGIrR7W-KuNgqLVyq/exec?page=kirim">
-  Kirim foto
-    </a></p></p>
   </header>
 
   <main class="gallery">
-    <!-- Tambahkan foto pilihanmu di sini -->
     <img src="foto/foto1.jpg" alt="Foto 1">
     <img src="foto/foto2.jpg" alt="Foto 2">
     <img src="foto/foto3.jpg" alt="Foto 3">
   </main>
 
+  <section class="upload-section">
+    <h2>Kirim Foto</h2>
+
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbxPWT9rQ9zNAE0aIfLo1grsw2TcRJpoPb6TMLhlj2VF3STba32HGIrR7W-KuNgqLVyq/exec?page=kirim"
+      title="Formulir Kirim Foto"
+      loading="lazy">
+    </iframe>
+  </section>
+
   <footer>
     © 2026 Photo Box
   </footer>
+
 </body>
 </html>

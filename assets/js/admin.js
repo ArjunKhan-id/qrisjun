@@ -32,20 +32,74 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1 0 2-.2 2.9-.5"/></svg>';
 
   const SESSION_EXPIRED_RE = /token|sesi|login|unauthorized/i;
-  let token = sessionStorage.getItem(KEY) || "";
-  let isLoading = false;
 
-  function setLogged(value) {
-    loginPanel.classList.toggle("hidden", value);
-    dashboard.classList.toggle("hidden", !value);
+  function safeStorageGet(key) {
+    try {
+      return sessionStorage.getItem(key) || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch {
+      // Abaikan jika browser/WebView membatasi sessionStorage.
+    }
+  }
+
+  function safeStorageRemove(key) {
+    try {
+      sessionStorage.removeItem(key);
+    } catch {
+      // Abaikan jika browser/WebView membatasi sessionStorage.
+    }
+  }
+
+  function safeShowStatus(el, message, type = "info") {
+    if (typeof showStatus === "function") {
+      showStatus(el, message, type);
+      return;
+    }
+    if (!el) return;
+    el.textContent = message;
+    el.className = `status show ${type}`;
+  }
+
+  function safeClearStatus(el) {
+    if (typeof clearStatus === "function") {
+      clearStatus(el);
+      return;
+    }
+    if (!el) return;
+    el.textContent = "";
+    el.className = "status";
   }
 
   function setPasswordVisible(visible) {
+    if (!passwordInput) return;
     passwordInput.type = visible ? "text" : "password";
     if (!togglePassword) return;
     togglePassword.setAttribute("aria-pressed", String(visible));
     togglePassword.setAttribute("aria-label", visible ? "Sembunyikan kata sandi" : "Lihat kata sandi");
     togglePassword.innerHTML = visible ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+  }
+
+  // Pasang toggle mata lebih dulu agar tidak terpengaruh proses API/storage.
+  if (togglePassword && passwordInput) {
+    togglePassword.addEventListener("click", (event) => {
+      event.preventDefault();
+      setPasswordVisible(passwordInput.type !== "text");
+    });
+  }
+
+  let token = safeStorageGet(KEY);
+  let isLoading = false;
+
+  function setLogged(value) {
+    if (loginPanel) loginPanel.classList.toggle("hidden", value);
+    if (dashboard) dashboard.classList.toggle("hidden", !value);
   }
 
   function dateText(value) {
@@ -70,11 +124,13 @@
   }
 
   async function loadPhotos() {
-    if (isLoading) return;
+    if (isLoading || !photoGrid) return;
     isLoading = true;
-    refreshButton.disabled = true;
-    refreshButton.textContent = "Memuat...";
-    showStatus(adminStatus, "Memuat arsip foto...", "info");
+    if (refreshButton) {
+      refreshButton.disabled = true;
+      refreshButton.textContent = "Memuat...";
+    }
+    safeShowStatus(adminStatus, "Memuat arsip foto...", "info");
     photoGrid.innerHTML = "";
 
     try {
@@ -82,8 +138,8 @@
       if (!Array.isArray(photos)) {
         throw new Error("Format daftar foto dari backend tidak sesuai. Periksa respons adminListPhotos.");
       }
-      photoCount.textContent = photos.length + " foto";
-      clearStatus(adminStatus);
+      if (photoCount) photoCount.textContent = photos.length + " foto";
+      safeClearStatus(adminStatus);
 
       if (photos.length === 0) {
         photoGrid.innerHTML = '<div class="empty-state">Belum ada foto yang dikirim.</div>';
@@ -139,16 +195,18 @@
         photoGrid.append(card);
       }
     } catch (error) {
-      const msg = error.message || "Gagal memuat arsip.";
+      const msg = error?.message || "Gagal memuat arsip.";
       if (SESSION_EXPIRED_RE.test(msg)) {
         logout("Sesi berakhir atau tidak valid. Silakan masuk kembali.");
         return;
       }
-      showStatus(adminStatus, msg, "error");
+      safeShowStatus(adminStatus, msg, "error");
     } finally {
       isLoading = false;
-      refreshButton.disabled = false;
-      refreshButton.textContent = "↻ Muat ulang";
+      if (refreshButton) {
+        refreshButton.disabled = false;
+        refreshButton.textContent = "↻ Muat ulang";
+      }
     }
   }
 
@@ -186,12 +244,12 @@
       }
       setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
     } catch (error) {
-      const msg = error.message || "Gagal membuka foto.";
+      const msg = error?.message || "Gagal membuka foto.";
       if (SESSION_EXPIRED_RE.test(msg)) {
         logout("Sesi berakhir atau tidak valid. Silakan masuk kembali.");
         return;
       }
-      showStatus(adminStatus, msg, "error");
+      safeShowStatus(adminStatus, msg, "error");
     } finally {
       button.disabled = false;
       button.textContent = "Lihat";
@@ -207,18 +265,18 @@
       await apiRequest("adminDeletePhoto", { token, fileId: id });
       card.remove();
       const count = photoGrid.querySelectorAll(".admin-photo").length;
-      photoCount.textContent = count + " foto";
-      showStatus(adminStatus, "Foto berhasil dihapus.", "success");
+      if (photoCount) photoCount.textContent = count + " foto";
+      safeShowStatus(adminStatus, "Foto berhasil dihapus.", "success");
       if (count === 0) {
         photoGrid.innerHTML = '<div class="empty-state">Belum ada foto yang dikirim.</div>';
       }
     } catch (error) {
-      const msg = error.message || "Gagal menghapus foto.";
+      const msg = error?.message || "Gagal menghapus foto.";
       if (SESSION_EXPIRED_RE.test(msg)) {
         logout("Sesi berakhir atau tidak valid. Silakan masuk kembali.");
         return;
       }
-      showStatus(adminStatus, msg, "error");
+      safeShowStatus(adminStatus, msg, "error");
       button.disabled = false;
       viewButton.disabled = false;
       button.textContent = "Hapus";
@@ -227,53 +285,55 @@
 
   function logout(reason = "") {
     token = "";
-    sessionStorage.removeItem(KEY);
-    loginForm.reset();
+    safeStorageRemove(KEY);
+    if (loginForm) loginForm.reset();
     setPasswordVisible(false);
-    photoGrid.innerHTML = "";
-    photoCount.textContent = "0 foto";
-    clearStatus(adminStatus);
+    if (photoGrid) photoGrid.innerHTML = "";
+    if (photoCount) photoCount.textContent = "0 foto";
+    safeClearStatus(adminStatus);
     setLogged(false);
-    if (reason) showStatus(loginStatus, reason, "error");
-    else clearStatus(loginStatus);
+    if (reason) safeShowStatus(loginStatus, reason, "error");
+    else safeClearStatus(loginStatus);
   }
 
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    clearStatus(loginStatus);
-    loginButton.disabled = true;
-    loginButton.textContent = "Memverifikasi...";
-    try {
-      const result = await apiRequest("adminLogin", { password: passwordInput.value });
-      const newToken = result?.token || result?.data?.token;
-      if (typeof newToken !== "string" || !newToken) {
-        throw new Error(
-          "Login belum mengembalikan token. Periksa format respons adminLogin di Google Apps Script."
-        );
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      safeClearStatus(loginStatus);
+      if (loginButton) {
+        loginButton.disabled = true;
+        loginButton.textContent = "Memverifikasi...";
       }
-      token = newToken;
-      sessionStorage.setItem(KEY, token);
-      loginForm.reset();
-      setPasswordVisible(false);
-      clearStatus(loginStatus);
-      setLogged(true);
-      await loadPhotos();
-    } catch (error) {
-      showStatus(loginStatus, error.message || "Login gagal.", "error");
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "Masuk ke dashboard →";
-    }
-  });
-
-  if (togglePassword) {
-    togglePassword.addEventListener("click", () => {
-      setPasswordVisible(passwordInput.type !== "text");
+      try {
+        const result = await apiRequest("adminLogin", {
+          password: passwordInput ? passwordInput.value : ""
+        });
+        const newToken = result?.token || result?.data?.token;
+        if (typeof newToken !== "string" || !newToken) {
+          throw new Error(
+            "Login belum mengembalikan token. Periksa format respons adminLogin di Google Apps Script."
+          );
+        }
+        token = newToken;
+        safeStorageSet(KEY, token);
+        loginForm.reset();
+        setPasswordVisible(false);
+        safeClearStatus(loginStatus);
+        setLogged(true);
+        await loadPhotos();
+      } catch (error) {
+        safeShowStatus(loginStatus, error?.message || "Login gagal.", "error");
+      } finally {
+        if (loginButton) {
+          loginButton.disabled = false;
+          loginButton.textContent = "Masuk ke dashboard →";
+        }
+      }
     });
   }
 
-  refreshButton.addEventListener("click", loadPhotos);
-  logoutButton.addEventListener("click", () => logout());
+  if (refreshButton) refreshButton.addEventListener("click", loadPhotos);
+  if (logoutButton) logoutButton.addEventListener("click", () => logout());
 
   if (token) {
     setLogged(true);

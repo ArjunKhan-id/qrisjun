@@ -95,16 +95,23 @@ main {
   color: var(--navy);
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  color: #ffffff;
-  background: linear-gradient(145deg, #3986ff, #1744a5);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
-  font: 800 18px/1 var(--font-display);
+.brand-mark,
+.visual-card-mark {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.brand-mark img,
+.visual-card-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 .navlinks {

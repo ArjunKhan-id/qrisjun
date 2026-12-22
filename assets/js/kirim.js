@@ -14,11 +14,30 @@
   const status = document.getElementById("status");
   const MAX_SIZE = 5 * 1024 * 1024;
   let previewUrl = "";
+  let previewToken = 0;
 
   if (!form || !photoInput || !sendButton || !status) return;
-
-  // Gunakan validasi kustom agar input file tersembunyi tidak gagal fokus di HP.
   form.noValidate = true;
+
+  function safeShowStatus(el, message, type = "info") {
+    if (typeof showStatus === "function") {
+      showStatus(el, message, type);
+      return;
+    }
+    if (!el) return;
+    el.textContent = message;
+    el.className = `status show ${type}`;
+  }
+
+  function safeClearStatus(el) {
+    if (typeof clearStatus === "function") {
+      clearStatus(el);
+      return;
+    }
+    if (!el) return;
+    el.textContent = "";
+    el.className = "status";
+  }
 
   function formatSize(bytes) {
     return bytes < 1024 * 1024
@@ -40,31 +59,91 @@
   }
 
   function resetPreview() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = "";
-    preview.removeAttribute("src");
-    selectedPreview.classList.add("hidden");
-    pickerEmpty.classList.remove("hidden");
-    picker.classList.remove("has-file");
-    fileName.textContent = "";
-    fileSize.textContent = "";
-  }
-
-  function choosePhoto() {
-    if (!sendButton.disabled) photoInput.click();
-  }
-
-  pickerEmpty.addEventListener("click", choosePhoto);
-  pickerEmpty.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      choosePhoto();
+    previewToken += 1;
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = "";
     }
-  });
-  pickerEmpty.tabIndex = 0;
-  pickerEmpty.setAttribute("role", "button");
-  pickerEmpty.setAttribute("aria-label", "Pilih foto bukti transaksi");
-  changePhotoButton.addEventListener("click", choosePhoto);
+    if (preview) {
+      preview.onerror = null;
+      preview.removeAttribute("src");
+    }
+    if (selectedPreview) selectedPreview.classList.add("hidden");
+    if (pickerEmpty) pickerEmpty.classList.remove("hidden");
+    if (picker) picker.classList.remove("has-file");
+    if (fileName) fileName.textContent = "";
+    if (fileSize) fileSize.textContent = "";
+  }
+
+  function showPreviewUi(file) {
+    if (fileName) fileName.textContent = file.name || "foto-bukti";
+    if (fileSize) fileSize.textContent = formatSize(file.size);
+    if (pickerEmpty) pickerEmpty.classList.add("hidden");
+    if (selectedPreview) selectedPreview.classList.remove("hidden");
+    if (picker) picker.classList.add("has-file");
+  }
+
+  function setPreviewImage(file) {
+    const currentToken = ++previewToken;
+
+    const loadViaDataUrl = () => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (currentToken !== previewToken) return;
+        if (preview) {
+          preview.onerror = null;
+          preview.src = String(reader.result || "");
+        }
+        showPreviewUi(file);
+      };
+      reader.onerror = () => {
+        if (currentToken !== previewToken) return;
+        showPreviewUi(file);
+        safeShowStatus(status, "Pratinjau tidak bisa ditampilkan, tetapi foto siap dikirim.", "info");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    if (preview && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+      try {
+        previewUrl = URL.createObjectURL(file);
+        preview.onerror = () => {
+          if (currentToken !== previewToken) return;
+          preview.onerror = null;
+          if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = "";
+          }
+          loadViaDataUrl();
+        };
+        preview.src = previewUrl;
+        showPreviewUi(file);
+        return;
+      } catch {
+        previewUrl = "";
+      }
+    }
+
+    loadViaDataUrl();
+  }
+
+  if (pickerEmpty) {
+    pickerEmpty.addEventListener("click", (event) => {
+      if (sendButton.disabled) event.preventDefault();
+    });
+    pickerEmpty.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && !sendButton.disabled) {
+        event.preventDefault();
+        photoInput.click();
+      }
+    });
+  }
+
+  if (changePhotoButton) {
+    changePhotoButton.addEventListener("click", () => {
+      if (!sendButton.disabled) photoInput.click();
+    });
+  }
 
   photoInput.addEventListener("change", () => {
     const file = photoInput.files?.[0];
@@ -74,23 +153,17 @@
     const mimeType = resolveMimeType(file);
     if (!mimeType) {
       photoInput.value = "";
-      showStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
+      safeShowStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
       return;
     }
     if (file.size > MAX_SIZE) {
       photoInput.value = "";
-      showStatus(status, "Ukuran foto melebihi batas 5 MB.", "error");
+      safeShowStatus(status, "Ukuran foto melebihi batas 5 MB.", "error");
       return;
     }
 
-    previewUrl = URL.createObjectURL(file);
-    preview.src = previewUrl;
-    fileName.textContent = file.name;
-    fileSize.textContent = formatSize(file.size);
-    pickerEmpty.classList.add("hidden");
-    selectedPreview.classList.remove("hidden");
-    picker.classList.add("has-file");
-    clearStatus(status);
+    safeClearStatus(status);
+    setPreviewImage(file);
   });
 
   function fileToBase64(file) {
@@ -109,51 +182,51 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const senderName = nameInput.value.trim();
+    const senderName = nameInput ? nameInput.value.trim() : "";
     const file = photoInput.files?.[0];
 
     if (!senderName) {
-      showStatus(status, "Nama pengirim wajib diisi.", "error");
-      nameInput.focus();
+      safeShowStatus(status, "Nama pengirim wajib diisi.", "error");
+      if (nameInput) nameInput.focus();
       return;
     }
     if (!file) {
-      showStatus(status, "Pilih foto bukti transaksi terlebih dahulu.", "error");
-      pickerEmpty.focus();
+      safeShowStatus(status, "Pilih foto bukti transaksi terlebih dahulu.", "error");
+      if (pickerEmpty) pickerEmpty.focus();
       return;
     }
 
     const mimeType = resolveMimeType(file);
     if (!mimeType) {
-      showStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
+      safeShowStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
       return;
     }
     if (file.size > MAX_SIZE) {
-      showStatus(status, "Ukuran foto melebihi batas 5 MB.", "error");
+      safeShowStatus(status, "Ukuran foto melebihi batas 5 MB.", "error");
       return;
     }
 
     sendButton.disabled = true;
-    changePhotoButton.disabled = true;
+    if (changePhotoButton) changePhotoButton.disabled = true;
     sendButton.textContent = "Mengirim foto...";
-    showStatus(status, "Sedang mengunggah foto. Jangan tutup halaman.", "info");
+    safeShowStatus(status, "Sedang mengunggah foto. Jangan tutup halaman.", "info");
 
     try {
       const base64 = await fileToBase64(file);
       await apiRequest("upload", {
         name: senderName,
-        message: messageInput.value.trim(),
+        message: messageInput ? messageInput.value.trim() : "",
         mimeType,
         base64
       });
       form.reset();
       resetPreview();
-      showStatus(status, "Bukti transaksi berhasil dikirim.", "success");
+      safeShowStatus(status, "Bukti transaksi berhasil dikirim.", "success");
     } catch (error) {
-      showStatus(status, error.message || "Upload gagal. Silakan coba lagi.", "error");
+      safeShowStatus(status, error?.message || "Upload gagal. Silakan coba lagi.", "error");
     } finally {
       sendButton.disabled = false;
-      changePhotoButton.disabled = false;
+      if (changePhotoButton) changePhotoButton.disabled = false;
       sendButton.textContent = "Kirim bukti transaksi →";
     }
   });

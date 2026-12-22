@@ -12,22 +12,30 @@ async function apiRequest(action, fields = {}) {
     throw new Error("Tidak dapat terhubung ke server. Periksa koneksi internet atau Worker.");
   }
 
-  let result;
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error("Respons server bukan JSON yang valid.");
+  let result = null;
+  const rawText = await response.text();
+  if (rawText) {
+    try {
+      result = JSON.parse(rawText);
+    } catch {
+      if (!response.ok) {
+        throw new Error(`Server mengembalikan HTTP ${response.status}.`);
+      }
+      throw new Error("Respons server bukan JSON yang valid.");
+    }
   }
 
   if (!response.ok) {
-    throw new Error(result?.message || `Server mengembalikan HTTP ${response.status}.`);
+    throw new Error(
+      result?.message || result?.error || `Server mengembalikan HTTP ${response.status}.`
+    );
   }
 
   // GAS/Worker dapat membungkus payload dalam satu atau beberapa lapisan "data".
   let payload = result;
   for (let i = 0; i < 4 && payload && typeof payload === "object"; i++) {
-    if (payload.success === false) {
-      throw new Error(payload.message || "Permintaan ditolak oleh server.");
+    if (payload.success === false || payload.ok === false) {
+      throw new Error(payload.message || payload.error || "Permintaan ditolak oleh server.");
     }
     if (Object.prototype.hasOwnProperty.call(payload, "data")) {
       payload = payload.data;
@@ -37,8 +45,8 @@ async function apiRequest(action, fields = {}) {
   }
 
   if (payload == null) throw new Error("Server mengirim respons kosong.");
-  if (payload && typeof payload === "object" && payload.success === false) {
-    throw new Error(payload.message || "Permintaan gagal.");
+  if (typeof payload === "object" && (payload.success === false || payload.ok === false)) {
+    throw new Error(payload.message || payload.error || "Permintaan gagal.");
   }
   return payload;
 }
@@ -47,4 +55,10 @@ function showStatus(el, message, type = "info") {
   if (!el) return;
   el.textContent = message;
   el.className = `status show ${type}`;
+}
+
+function clearStatus(el) {
+  if (!el) return;
+  el.textContent = "";
+  el.className = "status";
 }

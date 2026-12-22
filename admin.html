@@ -6,12 +6,18 @@
   <meta name="theme-color" content="#101d3a">
   <meta name="description" content="Panel administrator Payment Private.">
   <title>Admin — Payment Private</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <div class="shell">
   <nav class="topbar" aria-label="Navigasi utama">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P</span><span>PAYMENT PRIVATE</span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>PAYMENT PRIVATE</span>
+    </a>
     <div class="navlinks">
       <a class="navlink" href="index.html">Beranda</a>
       <a class="navlink" href="kirim.html">Kirim bukti</a>
@@ -26,37 +32,83 @@
         <h1>Administrator<span class="hero-accent">.</span></h1>
         <p>Kelola arsip bukti transaksi melalui panel khusus administrator. Akses memerlukan kata sandi.</p>
       </div>
-      <div class="page-hero-mark admin-mark" aria-hidden="true"><span>⌑</span><small>ADMIN<br>ACCESS</small></div>
+      <div class="page-hero-mark admin-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <small>ADMIN <br>ACCESS</small>
+      </div>
     </header>
 
     <section class="panel login-panel" id="loginPanel">
-      <div class="panel-heading"><div class="panel-icon" aria-hidden="true">⌑</div><div><span class="section-kicker">SECURE SIGN IN</span><h2>Masuk ke dashboard</h2><p>Gunakan kata sandi administrator untuk membuka arsip foto privat.</p></div></div>
+      <div class="panel-heading">
+        <div class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <span class="section-kicker">SECURE SIGN IN</span>
+          <h2>Masuk ke dashboard</h2>
+          <p>Gunakan kata sandi administrator untuk membuka arsip foto privat.</p>
+        </div>
+      </div>
+
       <form id="loginForm" class="form-grid">
         <div class="field">
           <label for="password">Kata sandi administrator</label>
           <div class="password-field">
             <input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi">
-            <button class="password-toggle" id="togglePassword" type="button" aria-label="Lihat kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button class="password-toggle" id="togglePassword" type="button" aria-label="Lihat kata sandi" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
-        <button class="btn btn-primary submit-button" id="loginButton" type="submit">Masuk ke dashboard <span aria-hidden="true">→</span></button>
+        <button class="btn btn-primary submit-button" id="loginButton" type="submit">Masuk ke dashboard →</button>
         <div class="status" id="loginStatus" role="status" aria-live="polite"></div>
       </form>
-      <div class="privacy-note"><span aria-hidden="true">⌑</span><div><strong>Akses terbatas</strong><span>Jangan bagikan kata sandi administrator kepada pihak lain.</span></div></div>
+
+      <div class="privacy-note">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <strong>Akses terbatas</strong>
+          <span>Jangan bagikan kata sandi administrator kepada pihak lain.</span>
+        </div>
+      </div>
     </section>
 
     <section class="panel dashboard-panel hidden" id="dashboard">
-      <div class="admin-title"><div><span class="section-kicker">PRIVATE ARCHIVE</span><h2>Arsip bukti transaksi</h2><p class="hint">Foto privat hanya tersedia setelah login.</p></div><div class="toolbar"><span class="count-pill" id="photoCount">0 foto</span><button class="btn btn-primary" id="refreshButton" type="button">↻ Muat ulang</button><button class="btn btn-danger" id="logoutButton" type="button">Keluar</button></div></div>
+      <div class="admin-title">
+        <div>
+          <span class="section-kicker">PRIVATE ARCHIVE</span>
+          <h2>Arsip bukti transaksi</h2>
+          <p class="hint">Foto privat hanya tersedia setelah login.</p>
+        </div>
+        <div class="toolbar">
+          <span class="count-pill" id="photoCount">0 foto</span>
+          <button class="btn btn-primary" id="refreshButton" type="button">↻ Muat ulang</button>
+          <button class="btn btn-danger" id="logoutButton" type="button">Keluar</button>
+        </div>
+      </div>
       <div class="status" id="adminStatus" role="status" aria-live="polite"></div>
       <div class="photo-grid" id="photoGrid"></div>
     </section>
   </main>
 
   <footer class="digital-footer">
-    <div class="digital-footer-content"><span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span><strong>DIGITAL FINANCIAL EXPERIENCE</strong><span>Secure <b>·</b> Simple <b>·</b> Digital</span></div>
-    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span><span class="float-symbol symbol-two" aria-hidden="true">◇</span><span class="float-symbol symbol-three" aria-hidden="true">₿</span><span class="float-symbol symbol-four" aria-hidden="true">◎</span><span class="float-symbol symbol-five" aria-hidden="true">₽</span>
+    <div class="digital-footer-content">
+      <span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span>
+      <strong>DIGITAL FINANCIAL EXPERIENCE</strong>
+      <span>Secure <b>·</b> Simple <b>·</b> Digital</span>
+    </div>
+    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span>
+    <span class="float-symbol symbol-two" aria-hidden="true">◇</span>
+    <span class="float-symbol symbol-three" aria-hidden="true">$</span>
+    <span class="float-symbol symbol-four" aria-hidden="true">◎</span>
+    <span class="float-symbol symbol-five" aria-hidden="true">%</span>
   </footer>
-  <div class="footer-bottom"><span>© 2026 Payment Private</span><span>Private transaction documentation</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 Payment Private</span>
+    <span>Private transaction documentation</span>
+  </div>
 </div>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/admin.js"></script>

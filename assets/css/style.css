@@ -1759,3 +1759,306 @@ main {
     display: none;
   }
 }
+/* === Gallery 3 Foto & Ukuran Proporsional === */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.gallery > * {
+  grid-column: auto !important;
+}
+
+.photo-tile {
+  padding: 10px;
+}
+
+.photo-media {
+  position: relative;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5f8fd, #eaf1fb);
+}
+
+.photo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Tambahkan class "cover" pada .photo-media jika fotonya bukan QRIS agar penuh tepi */
+.photo-media.cover {
+  padding: 0;
+}
+
+.photo-media.cover img {
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.photo-media.is-missing {
+  border: 1.5px dashed #bfd0ea;
+  background: #f6f9ff;
+}
+
+.photo-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.photo-placeholder strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.photo-placeholder svg {
+  width: 28px;
+  height: 28px;
+  color: #7ea3dd;
+}
+
+/* === Bagian Note / Daftar Tentang & Fitur Web === */
+.feature-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.feature-notes .gallery-note-card {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.feature-notes .note-content {
+  max-width: none;
+}
+
+.note-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.note-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e2eeff;
+}
+
+.note-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dd3fc;
+}
+
+.note-light .note-list li {
+  color: var(--muted);
+}
+
+.note-light .note-list li::before {
+  background: #2563eb;
+}
+
+/* === Admin Thumbnail & 3 Tombol === */
+.photo-grid {
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 18px;
+}
+
+.admin-photo {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eef3fa;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-photo .photo-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.admin-photo .photo-thumb-wrap img:hover {
+  transform: scale(1.02);
+}
+
+.photo-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.photo-meta p {
+  flex: 1;
+}
+
+.photo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.photo-actions .btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.photo-actions .btn-danger {
+  grid-column: 1 / -1;
+}
+
+/* === Modal Pratinjau Penuh (Lihat) === */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 19, 39, 0.78);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.photo-modal-dialog {
+  width: min(100%, 720px);
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+
+.photo-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.photo-modal-head strong {
+  display: block;
+  font: 800 15px/1.3 var(--font-display);
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.photo-modal-head span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.photo-modal-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-modal-close:hover {
+  background: #e2e8f0;
+}
+
+.photo-modal-body {
+  flex: 1;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: auto;
+  background: #f1f5f9;
+}
+
+.photo-modal-body img {
+  display: block;
+  max-width: 100%;
+  max-height: 62svh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.photo-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* === Responsif Tablet & Mobile === */
+@media (max-width: 720px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .feature-notes {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-modal-foot .btn {
+    flex: 1 1 120px;
+  }
+}

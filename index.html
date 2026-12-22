@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
 <div class="shell">
@@ -87,15 +87,15 @@
     <section class="section-head">
       <div>
         <span class="section-kicker">ARSIP VISUAL</span>
-        <h2>Dokumentasi pilihan</h2>
+        <h2>Galeri dokumentasi</h2>
       </div>
-      <p>Informasi singkat mengenai pengelolaan dokumentasi transaksi.</p>
+      <p>Tiga ruang foto dengan ukuran seragam untuk menampilkan informasi pembayaran dan dokumentasi pilihan.</p>
     </section>
 
-    <section class="gallery" aria-label="Dokumentasi dan informasi privasi">
+    <section class="gallery" aria-label="Galeri dokumentasi">
       <article class="photo-tile">
         <div class="photo-media">
-          <img src="foto/foto1.jpg" alt="Contoh kartu QRIS Payment Private" loading="lazy" decoding="async">
+          <img src="foto/foto1.jpg" alt="QRIS Payment Private" loading="lazy" decoding="async" data-fallback-name="foto/foto1.jpg">
         </div>
         <div class="photo-caption">
           <strong>QRIS Payment</strong>
@@ -103,6 +103,36 @@
         </div>
       </article>
 
+      <article class="photo-tile">
+        <div class="photo-media">
+          <img src="foto/foto2.jpg" alt="Dokumentasi kedua" loading="lazy" decoding="async" data-fallback-name="foto/foto2.jpg">
+        </div>
+        <div class="photo-caption">
+          <strong>Dokumentasi 02</strong>
+          <span>Tambahkan file di folder foto/</span>
+        </div>
+      </article>
+
+      <article class="photo-tile">
+        <div class="photo-media">
+          <img src="foto/foto3.jpg" alt="Dokumentasi ketiga" loading="lazy" decoding="async" data-fallback-name="foto/foto3.jpg">
+        </div>
+        <div class="photo-caption">
+          <strong>Dokumentasi 03</strong>
+          <span>Tambahkan file di folder foto/</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <span class="section-kicker">TENTANG &amp; FITUR WEB</span>
+        <h2>Cara kerja portal</h2>
+      </div>
+      <p>Ringkasan privasi penyimpanan dan fitur pengelolaan transaksi pada halaman ini.</p>
+    </section>
+
+    <section class="feature-notes" aria-label="Catatan privasi dan fitur website">
       <article class="gallery-note-card note-blue">
         <div class="note-visual" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -111,7 +141,11 @@
         <div class="note-content">
           <span class="note-kicker">PRIVATE STORAGE</span>
           <h3>Arsip tetap privat</h3>
-          <p>Bukti transaksi yang dikirim tidak otomatis ditampilkan pada halaman utama.</p>
+          <ul class="note-list">
+            <li>Bukti transaksi yang dikirim tidak otomatis muncul di beranda publik.</li>
+            <li>Foto disimpan terpisah dan hanya bisa dibuka setelah login admin.</li>
+            <li>Cocok untuk pencatatan pembayaran yang rapi dan terbatas.</li>
+          </ul>
         </div>
         <span class="note-index">01</span>
       </article>
@@ -122,9 +156,13 @@
           <i></i>
         </div>
         <div class="note-content">
-          <span class="note-kicker">CONTROLLED ACCESS</span>
-          <h3>Akses terkontrol</h3>
-          <p>Administrator dapat masuk untuk melihat dan mengelola bukti transaksi.</p>
+          <span class="note-kicker">FITUR UTAMA</span>
+          <h3>Ringkas &amp; terkontrol</h3>
+          <ul class="note-list">
+            <li>Unggah bukti JPG, PNG, atau WEBP dengan pratinjau langsung.</li>
+            <li>Thumbnail otomatis di dashboard admin tanpa perlu unduh manual.</li>
+            <li>Tiga aksi cepat per foto: Lihat penuh, Download, dan Hapus.</li>
+          </ul>
         </div>
         <span class="note-index">02</span>
       </article>
@@ -148,5 +186,28 @@
     <span>Private transaction documentation</span>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('.photo-media img[data-fallback-name]').forEach((img) => {
+    const showFallback = () => {
+      const box = img.closest('.photo-media');
+      if (!box || box.classList.contains('is-missing')) return;
+      const label = img.dataset.fallbackName || 'foto/';
+      box.classList.add('is-missing');
+      box.innerHTML =
+        '<div class="photo-placeholder">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<rect x="3" y="4" width="18" height="16" rx="3"/>' +
+            '<circle cx="8.5" cy="9.5" r="1.5"/>' +
+            '<path d="m21 15-4.5-4.5L7 20"/>' +
+          '</svg>' +
+          '<strong>Slot foto siap dipakai</strong>' +
+          '<span>Unggah <b>' + label + '</b> ke GitHub</span>' +
+        '</div>';
+    };
+    img.addEventListener('error', showFallback, { once: true });
+    if (img.complete && img.naturalWidth === 0) showFallback();
+  });
+</script>
 </body>
 </html>

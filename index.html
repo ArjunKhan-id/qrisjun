@@ -4,44 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101d3a">
-  <meta name="description" content="Payment Private — portal dokumentasi transaksi digital.">
+  <meta name="description" content="Payment Private — portal dokumentasi transaksi digital yang aman dan privat.">
   <title>Payment Private</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div class="shell">
   <nav class="topbar" aria-label="Navigasi utama">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PAYMENT PRIVATE</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P</span><span>PAYMENT PRIVATE</span></a>
     <div class="navlinks">
       <a class="navlink active" href="index.html" aria-current="page">Beranda</a>
+      <a class="navlink" href="kirim.html">Kirim bukti</a>
       <a class="navlink" href="admin.html">Admin</a>
-      <a class="navlink primary" href="kirim.html">Kirim bukti <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 
-  <main>
+  <main class="home-main">
     <header class="hero">
-      <div class="eyebrow"><span class="pulse-dot"></span> PRIVATE PAYMENT PORTAL</div>
-      <h1>Payment,<br><span>made simple.</span></h1>
-      <p>Portal dokumentasi transaksi digital. Kirim bukti transaksi dengan mudah dan aman untuk diperiksa oleh administrator.</p>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> PRIVATE PAYMENT PORTAL</div>
+        <h1>Payment Private<span class="hero-accent">.</span></h1>
+        <p>Dokumentasi transaksi digital yang lebih teratur. Kirim bukti transaksi dengan mudah dan biarkan administrator memeriksanya melalui arsip privat.</p>
+        <div class="hero-points">
+          <span><i aria-hidden="true">✓</i> Pengiriman sederhana</span>
+          <span><i aria-hidden="true">✓</i> Arsip terbatas</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-a"></div>
+        <div class="visual-orbit orbit-b"></div>
+        <div class="visual-card">
+          <div class="visual-card-top"><span class="visual-card-mark">P</span><span>PRIVATE PORTAL</span><span class="visual-dots">•••</span></div>
+          <div class="visual-chip">SECURE DOCUMENTATION</div>
+          <div class="visual-lines"><span></span><span></span><span></span></div>
+          <div class="visual-card-bottom"><span>PAYMENT PRIVATE</span><strong>01 / DIGITAL</strong></div>
+        </div>
+        <span class="visual-float float-lock">⌑</span>
+        <span class="visual-float float-check">✓</span>
+      </div>
     </header>
 
     <section class="info-strip">
       <div class="info-icon" aria-hidden="true">⌑</div>
-      <div>
+      <div class="info-copy">
         <strong>Dokumentasi transaksi privat</strong>
-        <span>Bukti yang dikirim tidak ditampilkan di galeri publik dan dikelola melalui panel administrator.</span>
+        <span>Bukti yang dikirim tidak ditampilkan sebagai galeri publik dan hanya dikelola melalui panel administrator.</span>
       </div>
+      <span class="secure-pill"><span></span> PRIVATE ARCHIVE</span>
     </section>
 
     <section class="section-head">
       <div><span class="section-kicker">ARSIP VISUAL</span><h2>Dokumentasi pilihan</h2></div>
-      <p>Dokumentasi visual yang ditampilkan pada halaman utama.</p>
+      <p>Informasi singkat mengenai pengelolaan dokumentasi transaksi.</p>
     </section>
-    <section class="gallery" aria-label="Galeri dokumentasi">
-      <div class="photo-tile"><img src="foto/foto1.jpg" alt="Dokumentasi foto 1" loading="lazy"></div>
-      <div class="photo-tile"><img src="foto/foto2.jpg" alt="Dokumentasi foto 2" loading="lazy"></div>
-      <div class="photo-tile"><img src="foto/foto3.jpg" alt="Dokumentasi foto 3" loading="lazy"></div>
+
+    <section class="gallery" aria-label="Dokumentasi dan informasi privasi">
+      <article class="photo-tile">
+        <div class="photo-media"><img src="foto/foto1.jpg" alt="Contoh kartu QRIS Payment Private" loading="lazy"></div>
+        <div class="photo-caption"><strong>QRIS Payment</strong><span>Contoh informasi pembayaran</span></div>
+      </article>
+      <article class="gallery-note-card note-blue">
+        <div class="note-visual" aria-hidden="true"><span>⌑</span><i></i></div>
+        <div class="note-content"><span class="note-kicker">PRIVATE STORAGE</span><h3>Arsip tetap privat</h3><p>Bukti transaksi yang dikirim tidak otomatis ditampilkan pada halaman utama.</p></div>
+        <span class="note-index">01</span>
+      </article>
+      <article class="gallery-note-card note-light">
+        <div class="note-visual" aria-hidden="true"><span>✓</span><i></i></div>
+        <div class="note-content"><span class="note-kicker">CONTROLLED ACCESS</span><h3>Akses terkontrol</h3><p>Administrator dapat masuk untuk melihat dan mengelola bukti transaksi.</p></div>
+        <span class="note-index">02</span>
+      </article>
     </section>
   </main>
 
@@ -49,13 +80,13 @@
     <div class="digital-footer-content">
       <span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span>
       <strong>DIGITAL FINANCIAL EXPERIENCE</strong>
-      <span>Secure · Simple · Digital</span>
+      <span>Secure <b>·</b> Simple <b>·</b> Digital</span>
     </div>
-    <span class="float-symbol symbol-one">Rp</span>
-    <span class="float-symbol symbol-two">◇</span>
-    <span class="float-symbol symbol-three">₿</span>
-    <span class="float-symbol symbol-four">◎</span>
-    <span class="float-symbol symbol-five">₽</span>
+    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span>
+    <span class="float-symbol symbol-two" aria-hidden="true">◇</span>
+    <span class="float-symbol symbol-three" aria-hidden="true">₿</span>
+    <span class="float-symbol symbol-four" aria-hidden="true">◎</span>
+    <span class="float-symbol symbol-five" aria-hidden="true">₽</span>
   </footer>
   <div class="footer-bottom"><span>© 2026 Payment Private</span><span>Private transaction documentation</span></div>
 </div>

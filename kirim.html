@@ -4,22 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101d3a">
+  <meta name="description" content="Kirim bukti transaksi ke Payment Private.">
   <title>Kirim Bukti — Payment Private</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div class="shell">
   <nav class="topbar" aria-label="Navigasi utama">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PAYMENT PRIVATE</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P</span><span>PAYMENT PRIVATE</span></a>
     <div class="navlinks">
       <a class="navlink" href="index.html">Beranda</a>
+      <a class="navlink active" href="kirim.html" aria-current="page">Kirim bukti</a>
       <a class="navlink" href="admin.html">Admin</a>
-      <a class="navlink primary active" href="kirim.html" aria-current="page">Kirim bukti</a>
     </div>
   </nav>
+
   <main class="page-main">
-    <div class="page-heading"><span class="section-kicker">SUBMIT DOCUMENT</span><h1>Kirim bukti transaksi</h1><p>Lengkapi nama dan pilih foto bukti transaksi yang ingin dikirim.</p></div>
+    <header class="page-hero">
+      <div class="page-hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> SUBMIT DOCUMENT</span>
+        <h1>Kirim bukti transaksi<span class="hero-accent">.</span></h1>
+        <p>Lengkapi nama pengirim dan pilih foto bukti transaksi. Pastikan gambar yang dipilih terbaca dengan jelas.</p>
+      </div>
+      <div class="page-hero-mark" aria-hidden="true"><span>↑</span><small>SECURE<br>UPLOAD</small></div>
+    </header>
+
     <section class="panel upload-panel">
+      <div class="panel-heading"><div class="panel-icon" aria-hidden="true">↥</div><div><span class="section-kicker">FORMULIR PENGIRIMAN</span><h2>Detail transaksi</h2><p>Kolom bertanda <b>*</b> wajib diisi.</p></div></div>
       <form id="uploadForm" class="form-grid">
         <div class="field">
           <label for="name">Nama pengirim <span class="required-mark">*</span></label>
@@ -32,7 +43,7 @@
             <div class="photo-picker-empty" id="photoPickerEmpty">
               <span class="picker-icon">＋</span>
               <strong>Pilih foto bukti transaksi</strong>
-              <span>Tekan untuk memilih JPG, PNG, atau WEBP · Maks. 5 MB</span>
+              <span>Format JPG, PNG, atau WEBP · Maksimal 5 MB</span>
             </div>
             <div class="selected-preview hidden" id="selectedPreview">
               <img id="preview" alt="Pratinjau foto yang dipilih">
@@ -48,10 +59,15 @@
         <button class="btn btn-primary submit-button" id="sendButton" type="submit">Kirim bukti transaksi <span aria-hidden="true">→</span></button>
         <div class="status" id="status" role="status" aria-live="polite"></div>
       </form>
-      <div class="privacy-note"><span aria-hidden="true">🔒</span> Foto hanya disimpan untuk pemeriksaan administrator dan tidak otomatis ditampilkan pada galeri publik.</div>
+      <div class="privacy-note"><span aria-hidden="true">⌑</span><div><strong>Pengiriman privat</strong><span>Foto hanya disimpan untuk pemeriksaan administrator dan tidak otomatis ditampilkan pada galeri publik.</span></div></div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><strong>PAYMENT PRIVATE</strong><span>Secure · Simple · Digital</span><span>© 2026</span></div></footer>
+
+  <footer class="digital-footer">
+    <div class="digital-footer-content"><span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span><strong>DIGITAL FINANCIAL EXPERIENCE</strong><span>Secure <b>·</b> Simple <b>·</b> Digital</span></div>
+    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span><span class="float-symbol symbol-two" aria-hidden="true">◇</span><span class="float-symbol symbol-three" aria-hidden="true">₿</span><span class="float-symbol symbol-four" aria-hidden="true">◎</span><span class="float-symbol symbol-five" aria-hidden="true">₽</span>
+  </footer>
+  <div class="footer-bottom"><span>© 2026 Payment Private</span><span>Private transaction documentation</span></div>
 </div>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/kirim.js"></script>

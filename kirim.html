@@ -6,12 +6,18 @@
   <meta name="theme-color" content="#101d3a">
   <meta name="description" content="Kirim bukti transaksi ke Payment Private.">
   <title>Kirim Bukti — Payment Private</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <div class="shell">
   <nav class="topbar" aria-label="Navigasi utama">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P</span><span>PAYMENT PRIVATE</span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>PAYMENT PRIVATE</span>
+    </a>
     <div class="navlinks">
       <a class="navlink" href="index.html">Beranda</a>
       <a class="navlink active" href="kirim.html" aria-current="page">Kirim bukti</a>
@@ -26,48 +32,89 @@
         <h1>Kirim bukti transaksi<span class="hero-accent">.</span></h1>
         <p>Lengkapi nama pengirim dan pilih foto bukti transaksi. Pastikan gambar yang dipilih terbaca dengan jelas.</p>
       </div>
-      <div class="page-hero-mark" aria-hidden="true"><span>↑</span><small>SECURE<br>UPLOAD</small></div>
+      <div class="page-hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <small>SECURE <br>UPLOAD</small>
+      </div>
     </header>
 
     <section class="panel upload-panel">
-      <div class="panel-heading"><div class="panel-icon" aria-hidden="true">↥</div><div><span class="section-kicker">FORMULIR PENGIRIMAN</span><h2>Detail transaksi</h2><p>Kolom bertanda <b>*</b> wajib diisi.</p></div></div>
+      <div class="panel-heading">
+        <div class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div>
+          <span class="section-kicker">FORMULIR PENGIRIMAN</span>
+          <h2>Detail transaksi</h2>
+          <p>Kolom bertanda <b>*</b> wajib diisi.</p>
+        </div>
+      </div>
+
       <form id="uploadForm" class="form-grid">
         <div class="field">
           <label for="name">Nama pengirim <span class="required-mark">*</span></label>
           <input id="name" maxlength="80" placeholder="Masukkan nama lengkap" autocomplete="name" required>
         </div>
+
         <div class="field">
-          <label>Foto bukti transaksi <span class="required-mark">*</span></label>
+          <label for="photo">Foto bukti transaksi <span class="required-mark">*</span></label>
           <input class="visually-hidden" id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
           <div class="photo-picker" id="photoPicker">
-            <div class="photo-picker-empty" id="photoPickerEmpty">
-              <span class="picker-icon">＋</span>
+            <div class="photo-picker-empty" id="photoPickerEmpty" role="button" tabindex="0">
+              <span class="picker-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
               <strong>Pilih foto bukti transaksi</strong>
               <span>Format JPG, PNG, atau WEBP · Maksimal 5 MB</span>
             </div>
             <div class="selected-preview hidden" id="selectedPreview">
               <img id="preview" alt="Pratinjau foto yang dipilih">
-              <div class="selected-file-info"><strong id="fileName">Nama file</strong><span id="fileSize"></span></div>
+              <div class="selected-file-info">
+                <strong id="fileName">Nama file</strong>
+                <span id="fileSize"></span>
+              </div>
               <button class="btn btn-soft" id="changePhotoButton" type="button">Ganti foto</button>
             </div>
           </div>
         </div>
+
         <div class="field">
           <label for="message">Pesan tambahan <span class="optional-mark">(opsional)</span></label>
           <textarea id="message" maxlength="500" placeholder="Tambahkan keterangan jika diperlukan..."></textarea>
         </div>
-        <button class="btn btn-primary submit-button" id="sendButton" type="submit">Kirim bukti transaksi <span aria-hidden="true">→</span></button>
+
+        <button class="btn btn-primary submit-button" id="sendButton" type="submit">Kirim bukti transaksi →</button>
         <div class="status" id="status" role="status" aria-live="polite"></div>
       </form>
-      <div class="privacy-note"><span aria-hidden="true">⌑</span><div><strong>Pengiriman privat</strong><span>Foto hanya disimpan untuk pemeriksaan administrator dan tidak otomatis ditampilkan pada galeri publik.</span></div></div>
+
+      <div class="privacy-note">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <strong>Pengiriman privat</strong>
+          <span>Foto hanya disimpan untuk pemeriksaan administrator dan tidak otomatis ditampilkan pada galeri publik.</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="digital-footer">
-    <div class="digital-footer-content"><span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span><strong>DIGITAL FINANCIAL EXPERIENCE</strong><span>Secure <b>·</b> Simple <b>·</b> Digital</span></div>
-    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span><span class="float-symbol symbol-two" aria-hidden="true">◇</span><span class="float-symbol symbol-three" aria-hidden="true">₿</span><span class="float-symbol symbol-four" aria-hidden="true">◎</span><span class="float-symbol symbol-five" aria-hidden="true">₽</span>
+    <div class="digital-footer-content">
+      <span class="footer-kicker">PAYMENT PRIVATE · DIGITAL EXPERIENCE</span>
+      <strong>DIGITAL FINANCIAL EXPERIENCE</strong>
+      <span>Secure <b>·</b> Simple <b>·</b> Digital</span>
+    </div>
+    <span class="float-symbol symbol-one" aria-hidden="true">Rp</span>
+    <span class="float-symbol symbol-two" aria-hidden="true">◇</span>
+    <span class="float-symbol symbol-three" aria-hidden="true">$</span>
+    <span class="float-symbol symbol-four" aria-hidden="true">◎</span>
+    <span class="float-symbol symbol-five" aria-hidden="true">%</span>
   </footer>
-  <div class="footer-bottom"><span>© 2026 Payment Private</span><span>Private transaction documentation</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 Payment Private</span>
+    <span>Private transaction documentation</span>
+  </div>
 </div>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/kirim.js"></script>

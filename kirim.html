@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 <div class="shell">
@@ -50,23 +50,23 @@
         </div>
       </div>
 
-      <form id="uploadForm" class="form-grid">
+      <form id="uploadForm" class="form-grid" novalidate>
         <div class="field">
           <label for="name">Nama pengirim <span class="required-mark">*</span></label>
           <input id="name" maxlength="80" placeholder="Masukkan nama lengkap" autocomplete="name" required>
         </div>
 
         <div class="field">
-          <label for="photo">Foto bukti transaksi <span class="required-mark">*</span></label>
-          <input class="visually-hidden" id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <span class="field-label" id="photoLabel">Foto bukti transaksi <span class="required-mark">*</span></span>
+          <input class="visually-hidden" id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-labelledby="photoLabel">
           <div class="photo-picker" id="photoPicker">
-            <div class="photo-picker-empty" id="photoPickerEmpty" role="button" tabindex="0">
+            <label class="photo-picker-empty" id="photoPickerEmpty" for="photo" tabindex="0" role="button" aria-label="Pilih foto bukti transaksi">
               <span class="picker-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </span>
               <strong>Pilih foto bukti transaksi</strong>
               <span>Format JPG, PNG, atau WEBP · Maksimal 5 MB</span>
-            </div>
+            </label>
             <div class="selected-preview hidden" id="selectedPreview">
               <img id="preview" alt="Pratinjau foto yang dipilih">
               <div class="selected-file-info">
@@ -116,7 +116,7 @@
     <span>Private transaction documentation</span>
   </div>
 </div>
-<script src="assets/js/api.js"></script>
-<script src="assets/js/kirim.js"></script>
+<script src="assets/js/api.js?v=3"></script>
+<script src="assets/js/kirim.js?v=3"></script>
 </body>
 </html>

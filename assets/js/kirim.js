@@ -17,10 +17,26 @@
 
   if (!form || !photoInput || !sendButton || !status) return;
 
+  // Gunakan validasi kustom agar input file tersembunyi tidak gagal fokus di HP.
+  form.noValidate = true;
+
   function formatSize(bytes) {
     return bytes < 1024 * 1024
       ? (bytes / 1024).toFixed(0) + " KB"
       : (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function resolveMimeType(file) {
+    const rawType = String(file.type || "").toLowerCase();
+    if (rawType === "image/jpg") return "image/jpeg";
+    if (["image/jpeg", "image/png", "image/webp"].includes(rawType)) return rawType;
+    if (!rawType) {
+      const ext = String(file.name || "").split(".").pop().toLowerCase();
+      if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
+      if (ext === "png") return "image/png";
+      if (ext === "webp") return "image/webp";
+    }
+    return "";
   }
 
   function resetPreview() {
@@ -39,7 +55,7 @@
   }
 
   pickerEmpty.addEventListener("click", choosePhoto);
-  pickerEmpty.addEventListener("keydown", event => {
+  pickerEmpty.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       choosePhoto();
@@ -55,8 +71,8 @@
     resetPreview();
     if (!file) return;
 
-    const allowed = ["image/jpeg", "image/png", "image/webp"];
-    if (!allowed.includes(file.type)) {
+    const mimeType = resolveMimeType(file);
+    if (!mimeType) {
       photoInput.value = "";
       showStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
       return;
@@ -74,7 +90,7 @@
     pickerEmpty.classList.add("hidden");
     selectedPreview.classList.remove("hidden");
     picker.classList.add("has-file");
-    status.className = "status";
+    clearStatus(status);
   });
 
   function fileToBase64(file) {
@@ -91,19 +107,25 @@
     });
   }
 
-  form.addEventListener("submit", async event => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const senderName = nameInput.value.trim();
     const file = photoInput.files?.[0];
 
     if (!senderName) {
-      nameInput.setCustomValidity("Nama pengirim wajib diisi.");
-      nameInput.reportValidity();
-      nameInput.addEventListener("input", () => nameInput.setCustomValidity(""), { once: true });
+      showStatus(status, "Nama pengirim wajib diisi.", "error");
+      nameInput.focus();
       return;
     }
     if (!file) {
       showStatus(status, "Pilih foto bukti transaksi terlebih dahulu.", "error");
+      pickerEmpty.focus();
+      return;
+    }
+
+    const mimeType = resolveMimeType(file);
+    if (!mimeType) {
+      showStatus(status, "Format foto harus JPG, PNG, atau WEBP.", "error");
       return;
     }
     if (file.size > MAX_SIZE) {
@@ -112,6 +134,7 @@
     }
 
     sendButton.disabled = true;
+    changePhotoButton.disabled = true;
     sendButton.textContent = "Mengirim foto...";
     showStatus(status, "Sedang mengunggah foto. Jangan tutup halaman.", "info");
 
@@ -120,7 +143,7 @@
       await apiRequest("upload", {
         name: senderName,
         message: messageInput.value.trim(),
-        mimeType: file.type,
+        mimeType,
         base64
       });
       form.reset();
@@ -130,6 +153,7 @@
       showStatus(status, error.message || "Upload gagal. Silakan coba lagi.", "error");
     } finally {
       sendButton.disabled = false;
+      changePhotoButton.disabled = false;
       sendButton.textContent = "Kirim bukti transaksi →";
     }
   });
